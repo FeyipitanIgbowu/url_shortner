@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweets URL Shortener</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 25%, #f9a8d4 50%, #f472b6 75%, #ec4899 100%);
+            position: relative;
+        }
+
+        .ribbon {
+            position: absolute;
+            opacity: 0.6;
+            filter: blur(40px);
+        }
+
+        .ribbon-1 {
+            width: 400px;
+            height: 150px;
+            background: linear-gradient(45deg, #fda4af, #fb7185);
+            top: -50px;
+            left: -100px;
+            transform: rotate(-25deg);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .ribbon-2 {
+            width: 350px;
+            height: 120px;
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            top: 50%;
+            right: -80px;
+            transform: rotate(35deg);
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .ribbon-3 {
+            width: 380px;
+            height: 140px;
+            background: linear-gradient(25deg, #fbcfe8, #fda4af);
+            bottom: 10%;
+            left: 5%;
+            transform: rotate(-15deg);
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .ribbon-4 {
+            width: 320px;
+            height: 100px;
+            background: linear-gradient(110deg, #f9a8d4, #f472b6);
+            bottom: 20%;
+            right: 10%;
+            transform: rotate(50deg);
+            animation: float 9s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(var(--rotation)); }
+            50% { transform: translateY(-30px) rotate(var(--rotation)); }
+        }
+
+        .ribbon-1 { --rotation: -25deg; }
+        .ribbon-2 { --rotation: 35deg; }
+        .ribbon-3 { --rotation: -15deg; }
+        .ribbon-4 { --rotation: 50deg; }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(236, 72, 153, 0.3);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #ec4899;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #f472b6;
+            font-size: 0.95em;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        input[type="url"] {
+            flex: 1;
+            min-width: 250px;
+            padding: 14px 18px;
+            border: 2px solid #fbcfe8;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background-color: #fef2f8;
+        }
+
+        input[type="url"]:focus {
+            outline: none;
+            border-color: #ec4899;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+            background-color: white;
+        }
+
+        input[type="url"]::placeholder {
+            color: #f472b6;
+        }
+
+        button {
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #db2777, #ec4899);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #fef2f8, #fce7f3);
+            border-radius: 15px;
+            border: 2px solid #fbcfe8;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result p {
+            color: #ec4899;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .result a {
+            color: white;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            word-break: break-all;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+
+        .result a:hover {
+            background: linear-gradient(135deg, #db2777, #ec4899);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+        }
+
+        .error {
+            color: #f87171;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #fee2e2;
+            border-radius: 10px;
+            border: 1px solid #fecaca;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            form {
+                flex-direction: column;
+            }
+
+            input[type="url"] {
+                width: 100%;
+                min-width: unset;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Blurred ribbon background -->
+    <div class="ribbon ribbon-1"></div>
+    <div class="ribbon ribbon-2"></div>
+    <div class="ribbon ribbon-3"></div>
+    <div class="ribbon ribbon-4"></div>
+
+    <div class="container">
+        <h1>✨ Sweets URL Shortener</h1>
+        <p class="subtitle">Make your links short & sweet!</p>
+        
+        <form method="POST">
+            <input type="url" name="url" placeholder="Paste your long link here..." required>
+            <button type="submit">Shorten</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if short_url %}
+            <div class="result">
+                <p>🎉 Your sweet short link is ready!</p>
+                <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
